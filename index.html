@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriela Pauline | Purpose • Meaning • Faith</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for Soft Luxury Theme */
+        :root {
+            --bg-color: #FAF8F5; 
+            --bg-alt: #F3EFEA; 
+            --text-main: #2C2A29; 
+            --text-muted: #6B655F; 
+            --accent-color: #D4C4B7; 
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --section-padding: 120px 24px;
+        }
+
+        /* Base Styles */
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: var(--text-main);
+        }
+
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.6rem; }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .text-left p { margin-left: 0; margin-right: 0; max-width: 100%; }
+
+        a { text-decoration: none; color: var(--text-main); transition: all 0.4s ease; }
+
+        /* Layout Utility */
+        .container { max-width: 900px; margin: 0 auto; text-align: center; }
+        .container-wide { max-width: 1100px; margin: 0 auto; }
+        .section { padding: var(--section-padding); }
+        
+        .divider {
+            width: 1px;
+            height: 50px;
+            background-color: var(--accent-color);
+            margin: 30px auto;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--text-main);
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--accent-color);
+            color: var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(250, 248, 245, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(212, 196, 183, 0.3);
+            text-align: center;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            list-style: none;
+            padding: 0 15px;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 24px 100px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .pre-headline {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        /* Split Layout */
+        .split-layout {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            text-align: left;
+        }
+
+        .image-wrapper { flex: 1; }
+        .content-wrapper { flex: 1; }
+
+        .profile-img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sub-label {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Grid System */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 50px;
+            text-align: left;
+        }
+
+        .grid-item h3 {
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* Bullet List for AI Section */
+        .bullet-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+            text-align: left;
+            list-style: none;
+            padding: 0;
+            margin: 30px auto;
+            max-width: 800px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .bullet-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        footer {
+            background-color: var(--bg-alt);
+            padding: 100px 24px;
+            text-align: center;
+        }
+
+        /* ========================================================= */
+        /* MOBILE-FIRST OPTIMIZATION (FOKUS TAMPILAN HANDPHONE) */
+        /* ========================================================= */
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 80px 20px;
+            }
+
+            .nav-links {
+                gap: 10px 15px; 
+            }
+
+            .nav-links a { font-size: 0.75rem; }
+
+            .hero { padding: 160px 20px 80px; }
+
+            /* Memaksa Purpose.Meaning.Faith. tetap 1 baris */
+            .hero h1 {
+                font-size: clamp(1.4rem, 6vw, 3rem); 
+                white-space: nowrap; 
+                margin-bottom: 15px;
+            }
+
+            .hero p.pre-headline { font-size: 0.95rem; }
+            .hero p { font-size: 1.1rem; }
+
+            .split-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .content-wrapper { text-align: center; }
+            .text-left p { margin: 0 auto 20px; }
+            
+            .btn-group { justify-content: center !important; }
+
+            .grid-2 { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .grid-item h3 { text-align: center; }
+
+            /* Bullet point AI List di mobile tetap 2 kolom, teks disesuaikan */
+            .bullet-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px 10px;
+            }
+            .bullet-list li { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#start">Start Here</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gabriela-ai">Gabriela AI</a></li>
+            <li><a href="#forvoxa">Forvoxa</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="section hero">
+        <div class="container">
+            <p class="pre-headline">A reflective space for clarity, meaning, purpose, and faith through uncertain seasons.</p>
+            
+            <h1>Purpose. Meaning. Faith.</h1>
+            
+            <p>A softer space to reflect, see life differently, and move forward with greater clarity, peace, and purpose.</p>
+            <div class="btn-group">
+                <a href="#gabriela-ai" class="btn">Talk to Gabriela AI</a>
+                <a href="#start" class="btn btn-secondary">Start Here</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="start" class="section" style="background-color: var(--bg-alt);">
+        <div class="container-wide split-layout">
+            <div class="image-wrapper">
+                <img src="gabriela-profile.jpg" alt="Gabriela Pauline" class="profile-img">
+            </div>
+
+            <div class="content-wrapper text-left">
+                <h2>A softer way to see life.</h2>
+                <p><strong>Hi, I’m Gabriela.</strong></p>
+                <p>A mother, founder, writer, and reflective voice exploring purpose, meaning, faith, and the quiet journey of becoming.</p>
+                <p>For much of my life, I have been deeply curious about people, healing, growth, uncertainty, identity, and what gives life deeper meaning. I have learned that many of us are not always lacking answers.</p>
+                <p>Sometimes, we simply need space. A moment to slow down. To reflect honestly. To see life from a different perspective. To reconnect with what truly matters.</p>
+                <p>My work is rooted in a simple belief:<br><em>Clarity often begins when we pause.</em></p>
+                <p>Through meaningful conversations, Gabriela AI, Forvoxa, and thoughtful reflections, my hope is simple: To help people reconnect with themselves, reconnect with God, and move forward with greater clarity, peace, and purpose.</p>
+                <div class="btn-group" style="justify-content: flex-start; margin-top: 30px;">
+                    <a href="#about" class="btn btn-secondary">Learn More About Gabriela</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>Four Ways Back to What Matters</h2>
+            <div class="divider"></div>
+            <p>When life feels uncertain, overwhelming, or unclear, sometimes we do not need more noise.</p>
+            <p>We simply need a way back. Back to clarity. Back to peace. Back to meaning. Back to what truly matters.</p>
+            <p>Over time, I found myself returning to four gentle reminders that continue to bring me back to what matters most.</p>
+
+            <div class="grid-2">
+                <div class="grid-item">
+                    <h3>Look Within</h3>
+                    <p>Reflect honestly. Sometimes clarity begins when we slow down long enough to understand what is happening inside us. Our emotions. Our fears. Our patterns. Our desires.</p>
+                    <p>And sometimes, the quiet truth we may have been avoiding. Reflection is not weakness. It is honesty. And honesty often becomes the beginning of clarity.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Look Forward</h3>
+                    <p>Move toward hope. Even difficult seasons can still hold meaning. Looking forward reminds us that one chapter is not the whole story.</p>
+                    <p>Healing takes time. Growth takes time. And sometimes, peace begins with one small step forward. Instead of only asking: “Why is this happening?” We can gently ask: “What could still be possible from here?”</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Look Up</h3>
+                    <p>Reconnect with God, our Creator. We live in a world full of opinions, pressure, and uncertainty. Sometimes, the deepest clarity comes not from striving harder, but from looking up.</p>
+                    <p>Faith reminds us that we do not have to carry life alone. That peace can still exist even in uncertainty. That wisdom becomes clearer when we return to God. Sometimes the strongest thing we can do is surrender what we cannot control and trust the One who sees what we cannot yet see.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Look Around</h3>
+                    <p>Open your heart through love, gratitude, and service. When life feels heavy, we can easily become consumed by our own fears, pain, or questions.</p>
+                    <p>But sometimes healing also happens when we look around. When we love. When we give. When we encourage. When we remember that life is not only about us. Purpose often grows quietly through compassion. And sometimes, helping others gently reminds us of what truly matters.</p>
+                </div>
+            </div>
+
+            <div class="divider" style="margin-top: 60px;"></div>
+            
+            <h2 style="font-style: italic; margin-top: 60px;">Purpose • Meaning • Faith</h2>
+            <p>These three words quietly shape everything I create. I believe life becomes more meaningful when we pause long enough to ask deeper questions:</p>
+            <p>What truly matters? Who am I becoming? What is this season teaching me? How can this become meaningful?</p>
+            <p>Growth is not about becoming perfect. It is about becoming more grounded. More honest. More aligned. More connected to God, to ourselves, and to the people we are called to love.</p>
+            <p>And sometimes, moving forward begins not with certainty — but with faith. Faith helps us stay steady in uncertain times.</p>
+
+            <div class="divider" style="margin-top: 60px;"></div>
+
+            <h2>Meaningful Conversations</h2>
+            <p>A thoughtful space for women navigating uncertainty, identity, motherhood, growth, or transition. Sometimes, we simply need space. Not to be fixed. Not to be judged. But to pause. Reflect honestly. And see life more clearly.</p>
+            <p>I offer thoughtful private conversations rooted in reflection, perspective, meaning, faith, and gentle clarity. A calm space to reconnect with yourself, understand what truly matters, and move forward with greater peace.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn">Request a Private Conversation</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gabriela-ai" class="section" style="background-color: var(--bg-alt);">
+        <div class="container">
+            <span class="sub-label">Gabriela AI</span>
+            <h2>Meet Gabriela AI</h2>
+            <p style="font-size: 1.15rem; color: var(--text-main);">A deep reflective companion for moments when life feels uncertain.</p>
+            <div class="divider"></div>
+            
+            <p>Gabriela AI was created for women seeking clarity, peace, perspective, and a gentler way to navigate life. Not overwhelming advice. Not endless opinions. And not a space that tries to become the answer.</p>
+            <p>Instead, Gabriela AI gently helps you slow down, reflect deeply, and reconnect with what truly matters.</p>
+            <p>Sometimes, clarity does not come from rushing. Sometimes, it begins when we pause. When we reflect honestly. When we look within. And when we look up.</p>
+
+            <div class="grid-2" style="margin-top: 50px;">
+                <div class="grid-item">
+                    <h3>A Different Kind of AI</h3>
+                    <p>Gabriela AI does not try to become the answer. Nor does it encourage endless searching outside of yourself. Instead, it gently guides you back to reflection, back to yourself, and back to God — our Creator — where deeper clarity, wisdom, and peace can begin.</p>
+                    <p>Through thoughtful questions, gentle perspective shifts, and meaningful reflection, Gabriela AI helps you slow down enough to hear what may already be quietly waiting within you.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Reflection, Then Real Life</h3>
+                    <p>Gabriela AI is not designed to keep you here forever. It is designed to help you reconnect with life. After moments of reflection, Gabriela AI gently encourages you to step back into real life with greater clarity, faith, and intention.</p>
+                    <p>Because sometimes growth happens not only through reflection, but through aligned action. One honest conversation. One brave step. One meaningful choice. One peaceful next step.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 60px; font-size: 1.3rem;">What Gabriela AI Helps With</h3>
+            
+            <ul class="bullet-list">
+                <li>Uncertainty</li>
+                <li>Life transitions</li>
+                <li>Motherhood</li>
+                <li>Identity and purpose</li>
+                <li>Emotional overwhelm</li>
+                <li>Fear, confusion, and self-doubt</li>
+                <li>Growth and becoming</li>
+                <li>Faith and deeper meaning</li>
+            </ul>
+            
+            <p style="margin-top: 30px;">Sometimes, we simply need a thoughtful pause. A moment to reflect. A wiser perspective. And one peaceful next step.</p>
+
+            <div class="divider" style="margin-top: 40px;"></div>
+
+            <h3 style="margin-top: 40px; font-size: 1.3rem;">How Gabriela AI Works</h3>
+            <p>A typical conversation may include: Gentle reflection • One or two meaningful questions • A perspective shift • Faith-filled reflection (when appropriate) • A thoughtful conclusion • One aligned next step.</p>
+            <p>No pressure. No judgment. Just thoughtful reflection, compassionate clarity, and a calmer way forward.</p>
+
+            <div class="btn-group">
+                <a href="#" class="btn">Talk to Gabriela AI</a>
+                <a href="#" class="btn btn-secondary">How Gabriela AI Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="forvoxa" class="section">
+        <div class="container">
+            <span class="sub-label">Forvoxa</span>
+            <h2>Because your voice matters.</h2>
+            <div class="divider"></div>
+            <p>Forvoxa is the creative expression side of this mission. Born from a simple belief: Every voice matters.</p>
+            <p>Through music, storytelling, podcasts, and meaningful creative work, Forvoxa exists to inspire healing, courage, reflection, and hope.</p>
+            <p>Not perfection. Not performance. But honest expression. Because sometimes, stories remind us that we are not alone. And sometimes, a song, a story, or a shared voice can help someone feel seen again.</p>
+            <div class="btn-group">
+                <a href="https://forvoxa.com" target="_blank" class="btn">Explore Forvoxa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="books" class="section" style="background-color: var(--bg-alt);">
+        <div class="container">
+            <span class="sub-label">Books, Journals & Programs</span>
+            <h2>Coming Soon</h2>
+            <div class="divider"></div>
+            <p>Thoughtful books, reflections, journals, and meaningful programs rooted in purpose, meaning, faith, growth, and becoming.</p>
+            <p>Created to help you reflect more deeply, think differently, and move forward with greater clarity and peace.</p>
+            <div class="btn-group">
+                <a href="#" class="btn btn-secondary">Coming Soon</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Come back to what truly matters.</h2>
+            <p>Whether through meaningful conversations, Gabriela AI, Forvoxa, or thoughtful reflections — my hope is simple: That you leave feeling clearer. Calmer. More grounded. And more connected to yourself, to God, and to what truly matters.</p>
+            <p>You do not need to have everything figured out. Sometimes, clarity begins with one honest reflection. And one peaceful next step.</p>
+            
+            <div class="btn-group">
+                <a href="#gabriela-ai" class="btn">Explore Gabriela AI</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+
+            <div class="divider" style="margin-top: 60px;"></div>
+            
+            <h3 style="margin-top: 60px;">Let’s Connect</h3>
+            <p>Whether you are reaching out for a collaboration, a private conversation, media inquiry, or simply wish to connect, you are warmly welcome here.</p>
+
+            <div class="grid-2" style="margin-top: 40px; text-align: center; gap: 20px;">
+                <div>
+                    <h4 style="font-family: var(--font-body); font-size: 1rem; text-transform: uppercase;">Private Conversations</h4>
+                    <p style="font-size: 0.9rem;">For thoughtful conversations rooted in reflection, perspective, meaning, faith, and gentle clarity.</p>
+                    <a href="#" class="btn btn-secondary" style="margin-top: 10px;">Request a Private Conversation</a>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-body); font-size: 1rem; text-transform: uppercase;">Stay Connected</h4>
+                    <p style="font-size: 0.9rem;">A space for reflections, motherhood, healing, purpose, meaning, faith, and becoming.</p>
+                    <a href="#" class="btn btn-secondary" style="margin-top: 10px; margin-bottom: 10px;">Follow on Instagram</a>
+                    <a href="#" class="btn btn-secondary">Chat on WhatsApp</a>
+                </div>
+            </div>
+
+            <p style="margin-top: 60px; font-size: 0.95rem;"><strong>Collaborations & Inquiries:</strong><br>
+            <a href="mailto:forvoxa.production@gmail.com">forvoxa.production@gmail.com</a> | <a href="https://forvoxa.com" target="_blank">Forvoxa.com</a></p>
+
+            <p style="margin-top: 80px; font-style: italic; color: var(--text-muted);">Thank you for being here.<br>I hope this space reminds you to slow down, reflect deeply, and come back to what truly matters.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
