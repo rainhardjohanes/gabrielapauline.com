@@ -23,7 +23,10 @@
         }
 
         /* Base Styles */
-        html { scroll-behavior: smooth; }
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 70px; /* Mencegah judul tertutup navigasi saat di-scroll */
+        }
 
         body {
             background-color: var(--bg-color);
@@ -77,6 +80,15 @@
             justify-content: center;
             margin-top: 40px;
             flex-wrap: wrap;
+        }
+
+        /* Footer specific button stacking */
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 15px;
         }
 
         .btn {
@@ -253,7 +265,6 @@
 
             .hero { padding: 160px 20px 80px; }
 
-            /* Memaksa Purpose.Meaning.Faith. tetap 1 baris */
             .hero h1 {
                 font-size: clamp(1.4rem, 6vw, 3rem); 
                 white-space: nowrap; 
@@ -277,12 +288,13 @@
             .grid-2 { grid-template-columns: 1fr; text-align: center; gap: 40px; }
             .grid-item h3 { text-align: center; }
 
-            /* Bullet point AI List di mobile tetap 2 kolom, teks disesuaikan */
             .bullet-list {
                 grid-template-columns: 1fr 1fr;
                 gap: 12px 10px;
             }
             .bullet-list li { font-size: 0.95rem; }
+            
+            footer { padding: 80px 20px; }
         }
     </style>
 </head>
@@ -380,7 +392,7 @@
             <p>A thoughtful space for women navigating uncertainty, identity, motherhood, growth, or transition. Sometimes, we simply need space. Not to be fixed. Not to be judged. But to pause. Reflect honestly. And see life more clearly.</p>
             <p>I offer thoughtful private conversations rooted in reflection, perspective, meaning, faith, and gentle clarity. A calm space to reconnect with yourself, understand what truly matters, and move forward with greater peace.</p>
             <div class="btn-group">
-                <a href="#contact" class="btn">Request a Private Conversation</a>
+                <a href="mailto:forvoxa.production@gmail.com?subject=Private%20Conversation%20Request" class="btn">Request a Private Conversation</a>
             </div>
         </div>
     </section>
@@ -432,7 +444,7 @@
 
             <div class="btn-group">
                 <a href="gabriela-ai.html" class="btn">Talk to Gabriela AI</a>
-                <a href="#" class="btn btn-secondary">How Gabriela AI Works</a>
+                <a href="gabriela-ai.html" class="btn btn-secondary">How Gabriela AI Works</a>
             </div>
         </div>
     </section>
@@ -459,7 +471,7 @@
             <p>Thoughtful books, reflections, journals, and meaningful programs rooted in purpose, meaning, faith, growth, and becoming.</p>
             <p>Created to help you reflect more deeply, think differently, and move forward with greater clarity and peace.</p>
             <div class="btn-group">
-                <a href="#" class="btn btn-secondary">Coming Soon</a>
+                <a href="#books" class="btn btn-secondary">Coming Soon</a>
             </div>
         </div>
     </section>
@@ -472,7 +484,6 @@
             
             <div class="btn-group">
                 <a href="gabriela-ai.html" class="btn">Talk to Gabriela AI</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
             </div>
 
             <div class="divider" style="margin-top: 60px;"></div>
@@ -480,17 +491,20 @@
             <h3 style="margin-top: 60px;">Let’s Connect</h3>
             <p>Whether you are reaching out for a collaboration, a private conversation, media inquiry, or simply wish to connect, you are warmly welcome here.</p>
 
-            <div class="grid-2" style="margin-top: 40px; text-align: center; gap: 20px;">
+            <div class="grid-2" style="margin-top: 40px; text-align: center; gap: 40px;">
                 <div>
                     <h4 style="font-family: var(--font-body); font-size: 1rem; text-transform: uppercase;">Private Conversations</h4>
                     <p style="font-size: 0.9rem;">For thoughtful conversations rooted in reflection, perspective, meaning, faith, and gentle clarity.</p>
-                    <a href="#" class="btn btn-secondary" style="margin-top: 10px;">Request a Private Conversation</a>
+                    <div class="btn-stack">
+                        <a href="mailto:forvoxa.production@gmail.com?subject=Private%20Conversation%20Request" class="btn btn-secondary">Request a Private Conversation</a>
+                    </div>
                 </div>
                 <div>
                     <h4 style="font-family: var(--font-body); font-size: 1rem; text-transform: uppercase;">Stay Connected</h4>
                     <p style="font-size: 0.9rem;">A space for reflections, motherhood, healing, purpose, meaning, faith, and becoming.</p>
-                    <a href="#" class="btn btn-secondary" style="margin-top: 10px; margin-bottom: 10px;">Follow on Instagram</a>
-                    <a href="#" class="btn btn-secondary">Chat on WhatsApp</a>
+                    <div class="btn-stack">
+                        <a href="https://www.instagram.com/gabrielapauline" target="_blank" class="btn btn-secondary">Follow on Instagram</a>
+                    </div>
                 </div>
             </div>
 
